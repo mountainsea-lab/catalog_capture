@@ -1,0 +1,26 @@
+仓库介绍的是一个将多个市场的数据采集并写入 Nautilus Trader Rust ParquetDataCatalog 格式的工具。README 中列出了安装、云端采集、数据目录结构、动态产品订阅和 CLI 参考等文档入口。
+GitHub
+
+
+我进一步检查了 docs/index.md，文档目录按以下类别组织：
+分类	主要内容
+Getting started	安装、快速开始、配置示例
+How-to	云端部署、持续运行、凭据管理
+Concepts	系统架构、Catalog 数据布局、自定义数据、数据分段生命周期
+Developer guide	开发环境、代码检查、实时适配器
+Reference	CLI 命令、核心 API
+
+文档索引：docs/index.md。目前看到的文档标题和索引均为英文，没有发现独立的中文文档入口。
+GitHub
+
+
+我的建议：可以直接以这个仓库为基础整理一套中文使用手册。 比较适合先翻译和解释以下内容：
+1. 安装与编译环境配置
+2. Quickstart：第一次运行
+3. TOML 配置文件详解
+4. Catalog 数据目录结构
+5. CLI 命令参考
+6. Rust Backtest 如何读取采集的数据
+考虑到你目前正在做 Rust 1.100.1 和 NautilusTrader 0.70.0 的兼容适配，翻译时还应以仓库当前版本的源码和配置为准，避免照搬旧版本说明。
+
+我可以从 Installation 和 Quickstart 开始，逐篇整理成中文 Markdown 文档。
