@@ -47,7 +47,7 @@ make smoke-soak   # 180s daily-live preset
 | BookSummary 磁盘文件 | 一个活跃的 `data/custom/DeribitBookSummary/**/*.parquet.part`，**而不是**每秒生成一个新的已封存 `.parquet` 文件 |
 | L2 / 成交 / 报价 | 同上：在 `data/order_book_deltas|trades|quotes/…` 下打开 `*.parquet.part`；稀疏 part 在其行组或分段关闭前可能保持 0 字节 |
 | 指标 | 系列 `accepted` ↑；`flushed` 在数秒内 ↑（间隔 + 行配置）；`dropped_items=0` |
-| 06:00 UTC / 关闭 | part 重命名为 `{start}_{end}.parquet`；下一个事件会惰性打开新的 part，因此已退役/稀疏分区不会留下空文件 |
+| 每个已配置的 UTC 整点 / 关闭 | part 重命名为 `{start}_{end}.parquet`；下一个事件会惰性打开新的 part，因此已退役/稀疏分区不会留下空文件 |
 | 故障 | custom 不会永久出现 `background capture worker is not running` |
 
 ```bash

@@ -165,8 +165,8 @@ BookSummary 是**自定义数据**，但使用与市场序列**相同的分段�
 
 | 选项 | 值 | 原因 |
 |------|-------|-----|
-| `CacheConfig.save_market_data` | `false` | 不在缓存中保留 tick；parquet actor 是数据去向 |
-| `tick_capacity` / `bar_capacity` | 2000 / 64 | 即便有内容被缓存也有上限 |
+| `CacheConfig.save_market_data` | `false` | 禁用数据库持久化；内存历史记录仍由单独的上限约束 |
+| `data_capacity` / `bar_capacity` | 1 / 1 | 保留最新一条数据／bar，同时录制 actor 记录每个回调 |
 | Binance `instrument_provider` | `load_all=false` + 计划 `load_ids` | 避免加载整个期货标的范围 |
 | HL `update_instruments_interval_mins` | 1 | 轮转期间优先使用最新的工具定义 |
 | `flush_rows` / `max_buffer_*` | 在多交易场所示例中设置得较紧 | 在 L2 负载下限制录制队列 |

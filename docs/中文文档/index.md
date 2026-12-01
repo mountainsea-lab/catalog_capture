@@ -8,7 +8,7 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 
 | 文档 | 用途 |
 |-----|------|
-| [安装](getting_started/installation.md) | 同级 `nautilus_trader`、工具链与构建 |
+| [安装](getting_started/installation.md) | 同级 `nautilus_trader_quantity_commission`、工具链与构建 |
 | [快速开始](getting_started/quickstart.md) | 配置验证与首次运行 |
 | [配置示例](../../examples/README.md) | TOML 配置方案 |
 
@@ -18,9 +18,8 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 |-----|------|
 | [云端采集](how_to/cloud_capture.md) | 克隆、构建、无人值守主网采集与监控 |
 | [多场所／HIP-4 风格采集](how_to/hip4_capture.md) | 数据流、轮换时钟与 BookSummary 频率 |
-| [Lighter 二元期权采集](how_to/lighter-binary-capture.md) | Lighter 二元期权数据录制、轮换与验证 |
 | [Lighter XEMM 采集](how_to/lighter_xemm_capture.md) | Lighter 与 Robinhood Chain L2、成交和资金费率 |
-| [Binance Prophet 采集](how_to/prophet-capture.md) | 公共活动订单簿和最新价格 |
+| [Lighter 二元期权](how_to/lighter-binary-capture.md) | BTC/ETH Up/Down 发现、五类数据录制与 catalog 读回 |
 | [Predict 市场数据采集](how_to/predict-market-data.md) | 原生 YES 深度／成交、轮换及可选 Binance SBE L2 |
 | [配对体育赛事采集](how_to/matched-sports-capture.md) | Predict／Polymarket 配对、录制选择与事件轮换 |
 | [Predict 私有 API 校准](how_to/predict-private-api-tests.md) | 本地 TOML、自动发现、SDK 一致性与原生只读校准 |
@@ -29,6 +28,7 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 | [场所凭据](how_to/credentials.md) | 公共访问与环境变量密钥 |
 | [从 Catalog 进行 Rust 回测](how_to/rust_backtest_from_catalog.md) | 使用原生编解码器读取独立回放窗口 |
 | [冒烟测试与浸泡测试](how_to/smoke_and_soak.md) | 实时探测 |
+| [Bullet 采集](how_to/bullet-capture.md) | 公共 BTC 录制、重连检查与直接 Native 回测 |
 | [采集器内存分析](how_to/memory_profiling.md) | 队列压力、堆快照和轮换验证 |
 
 ## 概念
@@ -49,6 +49,7 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 | 文档 | 范围 |
 |-----|------|
 | [Extended 公共适配器](extended-public-capture-design.md) | RPC v2 协议与实时生命周期 |
+| [Bullet 公共适配器](bullet-public-capture-design.md) | SDK 权威性、序列／恢复、Parquet 控制与资金费率语义 |
 | [Predict 执行适配器](predict-execution-adapter-design.md) | 订单、钱包事件、对账与执行生命周期 |
 
 ## 开发者指南

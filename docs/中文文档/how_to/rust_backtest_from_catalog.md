@@ -2,6 +2,14 @@
 
 录制会直接写入标准 Native Parquet，无需暂存或格式转换。对于早于 v0.65 持久化重构的目录，在使用当前读取器前，请将其迁移到独立的空目标目录中。
 
+Bullet 录制会在每个来源缺口边界之前，将显式的 Native 订单簿失效
+CLEAR 控制持久化到 Parquet。普通 Native catalog 查询因此可以向同一个
+BacktestEngine 提供已录制的重置、替换快照和后续增量，无需连续性加载器或合成重置。
+这样既保留引擎／策略状态，又能正确重置订单簿的序列高水位；来源缺口仍然存在，
+并保留在质量元数据中。[Bullet 验收测试](bullet-capture.md#read-through-one-native-backtestengine)
+会直接测试扁平 Native Delta 输入。下方窗口 API 仍可用于有意相互独立的实验，
+并不表示引擎存在限制。
+
 ## 读取独立的重放窗口
 
 对以工具为键的市场数据使用录制窗口读取器。普通 Native 目录查询会忽略连续性元数据和本地初始化前缀。它们适合检查，但直接拼接原始数据可能跨越已知缺口。
@@ -45,7 +53,7 @@ for window in books {
 
 ## 使用较早接收的差异进行恢复
 
-Binance 可能先发布 REST 快照，随后发布已缓冲的差异，而这些差异的 `ts_init` 早于该快照。分段录制会按该发布顺序保留所有来源行。`read_replay_windows::<OrderBookDelta>` 是原始读取器；它不承诺按时间戳排序可构成有效重放。
+固定版本的 Binance 适配器会将较早缓冲差异的 `ts_init` 提升到已接受的 REST 快照时间。旧录制可能包含时间戳早于该快照的差异。分段录制会保留 Native 发布顺序。`read_replay_windows::<OrderBookDelta>` 是原始读取器；它不承诺按时间戳排序可构成有效重放。
 
 对于在已知恢复和所需预热之后开始的研究区间，请使用：
 
@@ -79,4 +87,4 @@ FUTURES_RECOVERY_START_NS=<start-nanoseconds> \
   recorded_futures_recovery_matches_native_backtest_after_explicit_start -- --ignored
 ```
 
-此检查要求观测到恢复时间下降，运行实际的 Native BacktestEngine，并将其已交付帧的最终订单簿与按发布顺序进行的原始重建比较。它不会发送订单。它不是实时策略日志，也不是多数据流延迟/可用性基准。
+此旧录制检查要求观测到恢复时间下降，运行实际的 Native BacktestEngine，并将其已交付帧的最终订单簿与按发布顺序进行的原始重建比较。它不会发送订单。它不是实时策略日志，也不是多数据流延迟/可用性基准。

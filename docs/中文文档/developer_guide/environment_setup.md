@@ -2,7 +2,7 @@
 
 ## 前置条件
 
-- 同级目录中的 `../nautilus_trader` — [安装](../getting_started/installation.md)
+- 同级目录中的 `../nautilus_trader_quantity_commission` — [安装](../getting_started/installation.md)
 - Rust 1.100.1，附带 rustfmt + clippy
 - 实时探测可选需要网络
 

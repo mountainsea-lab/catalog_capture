@@ -77,6 +77,9 @@ Submit、cancel 和 QueryOrder 使用有界的一次性工作线程。工作线�
 | 因果现金重试 | 最多 5 次尝试，每次等待 1 秒 | 恢复发生变化的区块或早于已确认成交的余额快照 |
 | 初始账户应用 | 请求截止时间内每 10 毫秒检查一次 | 等待 Portfolio 应用首次报告的账户 |
 
+实时 instrument replacement 通过 Predict venue 的 Native 类型化 `InstrumentSubscription` 到达。Client 在 start/connect 时订阅，并在 stop/reset 时释放该订阅；它不依赖 LiveNode 转发 definition。初始 definition 和实时 replacement 都会更新相同的签名 metadata。没有计划 maintenance timer 时，实时 definition 还会退役 Native owner 已被清除的 mirror。
+有界 instrument request 会返回当前 definition，但不会发布实时更新，也不会注册实时 orderbook context。
+
 市场 HTTP 和 nonce RPC 在元数据任务的不同分支中运行。最多并发读取四个缺失合约；每个合约都有自己的截止时间和规范区块检查，并独立发布其缓存槽位。失效操作会唤醒空闲的重试等待。显式连接立即开始 nonce 准备，但等待账户初始化和尽力而为的市场准备，而非等待 nonce 就绪。钱包自动重连会保留有效的合约 nonce。
 
 认证在同一任务中使用续期等待和有界退避重试进行续期。在替换凭据发布或令牌过期之前，当前钱包仍可使用。替换要求新的钱包 ACK。

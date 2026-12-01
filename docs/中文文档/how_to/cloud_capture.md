@@ -11,8 +11,8 @@ sudo apt-get install -y build-essential pkg-config libssl-dev curl git clang
 
 curl https://sh.rustup.rs -sSf | sh -s -- -y
 source "$HOME/.cargo/env"
-rustup toolchain install 1.99.1
-rustup default 1.99.1
+rustup toolchain install 1.100.1
+rustup default 1.100.1
 ```
 
 需要能够出站访问已配置交易场所的主网（HTTPS/WSS）。默认的多交易场所配置使用公开数据，不需要 API 密钥；Predict 和 Binance Spot SBE 配置还需要挂载凭据，详见[凭据](credentials.md)。
@@ -24,7 +24,7 @@ mkdir -p ~/work && cd ~/work
 git clone https://github.com/graceyangfan/catalog_capture.git
 cd catalog_capture
 
-# Needs sibling ../nautilus_trader
+# Needs sibling ../nautilus_trader_quantity_commission
 make bootstrap-deps
 # optional CI pin: ./scripts/bootstrap-deps.sh --pin-ci
 ```

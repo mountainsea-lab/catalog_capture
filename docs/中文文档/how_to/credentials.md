@@ -11,7 +11,7 @@
 
 ## 公开模式（常见情况）
 
-无需任何操作。保持 API 环境变量未设置即可。[Prophet 录制配置](prophet-capture.md)使用匿名的 Binance Pick 市场数据。
+无需任何操作。保持 API 环境变量未设置即可。
 
 ```bash
 ./scripts/cargo.sh run -p catalog-capture-cli -- run --config examples/capture.deribit-dvol.toml
@@ -79,7 +79,7 @@ private_key = """<complete local Ed25519 private key in PKCS#8 PEM format>"""
 构建包含所需两个适配器的单一产品 CLI，然后校验并运行标准的 5m/15m 配置。凭据路径通过显式方式传入；它们的值不会被放入录制配置或 shell 历史中。
 
 ```bash
-./scripts/cargo.sh +1.99.1 build --release -p catalog-capture-cli \
+./scripts/cargo.sh +1.100.1 build --release -p catalog-capture-cli \
   --no-default-features --features venue-binance,venue-predict
 
 PREDICT_CREDENTIALS_FILE="$PWD/env/predictfun.toml" \

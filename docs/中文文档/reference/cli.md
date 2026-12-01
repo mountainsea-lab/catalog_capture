@@ -25,8 +25,6 @@
 
 采集系列包括原生 `[[capture.book_depth]]`（工具 ID、L2 订单簿类型和可选深度）以及 `[[capture.trades]]`。滚动 Predict 配置通过 `record_depth` 和 `record_trades` 元数据选择这些采集项；`record_snapshot="false"` 会禁止生成自定义快照文件。参见 [Predict 采集](../how_to/predict-market-data.md)。
 
-Prophet 配置使用 `kind = "prophet"` 和 `id = "PROPHET"`。在 `[[capture.book_depth]]` 中选择 `<marketId>-0.PROPHET`，设置 `book_type = "L2_MBP"`，并省略深度限制。在 `[[capture.custom_data]]` 中使用 `ProphetLastTradePrice`，以十进制市场 ID 作为其标识符。参见 [Prophet 采集](../how_to/prophet-capture.md)。
-
 匹配体育配置使用 `[capture.matched_sports]`，而非固定工具 ID。有关匹配、双边活跃度选择和赛事退役，参见[匹配体育采集](../how_to/matched-sports-capture.md)。`validate` 仅检查配置，不会发现实时配对范围。
 
 ## 期权范围

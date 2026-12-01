@@ -27,14 +27,27 @@ make bootstrap-deps          # 推荐：解析同级仓库 + 检出 CI 固定版
 
 | Catalog Capture | Nautilus Trader ref |
 |-----------------|---------------------|
-| 0.1.x / main | `c4377894cf7a46a6643f084a1188cd425a73034f` |
+| 0.1.x / main | `995d80b95bdee8cc133647f8ded08a5ba9a36a72` |
+
+分支仓库：[graceyangfan/nautilus_trader](https://github.com/graceyangfan/nautilus_trader)，
+分支 `codex/quantity-commission-live`。CI 会检出上面的不可变提交。
 
 ## 依赖契约
 
 `.github/workflows/ci.yml` 和 `scripts/bootstrap-deps.sh` 中的 `NAUTILUS_TRADER_REF` 指向同一个不可变的项目分支提交。它将官方 develop 与按库存单位计费、精确的毛执行数量、未解决命令保留以及终态数量规范化合并。Predict 直接使用这些 Native API；未修改的上游检出版本不可互换。
-当前固定版本对应 NautilusTrader 0.70.0；具体提交以仓库根目录 `Cargo.toml` 和当前同级 `nautilus_trader` 依赖为准。
+当前固定版本包含官方 develop `22a2e15b69fffe9157e6e678499b176b8223212f`
+（NautilusTrader 0.70.0）。
+Hyperliquid 工具请求完成和部分元数据刷新使用官方实现；该 fork 不再为其携带单独补丁。
+Binance 订单簿重放时间戳排序也遵循官方 develop。
 
 参见[数量佣金](../reference/quantity-commission.md)了解支持的账户/费用语义，参见[验证](../reference/predict-validation.md)了解检查。
+
+Arrow 和 Parquet 使用 60.2.0；Native catalog 查询使用 DataFusion 56.0.0。
+必须使用当前源码 API。Rust 中的 catalog 查询使用具名 builder，Python 中使用
+`query_quotes` / `query_trades`；不提供旧 API 别名。运行时关闭使用
+`timeout_disconnection_secs` 和 `delay_post_stop_secs`；已移除的
+`shutdown_timeout_secs` 字段会被拒绝。加密期权定义必须分别包含执行价、
+权利金和结算货币。请使用当前 schema 的工具定义。
 
 ## 工具链
 
@@ -42,7 +55,7 @@ Rust **1.100.1**（`rust-toolchain.toml`）：
 
 ```bash
 rustup toolchain install 1.100.1
-rustup component add rustfmt clippy --toolchain 1.100.1
+rustup component add rustfmt clippy llvm-tools --toolchain 1.100.1
 ```
 
 ## 项目 Cargo
@@ -95,4 +108,16 @@ make clean                 # 本项目的本地和中央构建缓存
 
 ## Python（可选）
 
-`tests/` 下的实时探测可能需要来自相同 Nautilus 修订版的 PyO3。Rust 产品路径不需要它。
+`tests/` 下的 catalog 读回探测使用同一个固定 quantity-commission 检出版本的
+Python 扩展。请使用该 fork 的 Python 3.13+ 项目环境构建，然后用该环境的解释器运行探测：
+
+```bash
+(cd ../nautilus_trader_quantity_commission && \
+  PYO3_PYTHON="$PWD/python/.venv/bin/python" make build-debug)
+../nautilus_trader_quantity_commission/python/.venv/bin/python \
+  tests/python_catalog_probe.py <catalog-dir> <instrument-id>
+```
+
+共享导入辅助程序会选择 `../nautilus_trader_quantity_commission/python`。
+`NAUTILUS_TRADER_ROOT` 可以显式选择其他检出目录或其 `python/` 目录。更新 fork 后请重新构建扩展；
+仅修改 Python 源码不会更新已编译 API。Rust 录制不需要 Python。

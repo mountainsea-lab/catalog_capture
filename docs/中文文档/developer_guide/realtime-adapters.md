@@ -20,7 +20,7 @@ Binance Spot SBE 已使用上游 `book/sync.rs` 跟踪器。它启动 WS diff �
 
 记录契约使用标准 Native Parquet 行以及用于本地连续性和初始化的 schema metadata。它不引入暂存格式或转换。
 
-- 保留源字段和发布 FIFO 顺序。L2 writer 不再过滤已覆盖的源序列，也不再推进源 `ts_init`。`ts_init` 下降本身不构成采集故障：REST 基线可能先于更早收到的缓冲 diff 发布。原始行保留发布顺序和原始时间戳（segment 模式）。
+- 保留 Native callback 字段和发布 FIFO 顺序。Recorder 不会过滤已覆盖的源序列或重写 `ts_init`。固定版本的 Binance adapter 会在必要时将缓冲 diff 的 `ts_init` 提升到已接受 snapshot 的时间，因此记录的时间戳反映该上游规范化。
 - 小时级托管订单簿快照以带标记的初始化前缀保留在下一个物理文件中。这使每日清理后保留的小时数据仍可用。窗口读取器会跳过中间前缀；完整连续重放只会看到原始源帧。保留期开始后的重放可能需要一个显式初始化帧，并在评估策略前进行预热。
 - 本地准入失败会排入有序 gap control，即使数据容量已耗尽也如此。写入、封存或同步失败会终止受影响的连续性范围。进程重启和源 L2 重新初始化也会启动新的窗口 identity。质量日志仍是独立证据；一次失败运行可能包含多个各自可用的窗口。
 - 在作为 BacktestEngine 输入之前，扁平的 `OrderBookDelta` 行会使用 `F_LAST` 还原为 Native `OrderBookDeltas`。Native matching 在 DataEngine 之前运行，因此只在 DataEngine 内缓冲无法确保 matching 看到原始帧。
@@ -115,7 +115,7 @@ for window in windows {
 
 ### 缓冲恢复与显式研究起点
 
-Native Binance 同步会先发布已接受的 REST snapshot，再发布用于衔接的缓冲 diff。Snapshot 获取可能在这些 diff 收到之后才完成，因此其原始 `ts_init` 值不一定按发布顺序递增。这并不表示 venue 序列 gap 或时钟故障。
+Native Binance 同步会先发布已接受的 REST snapshot，再发布用于衔接的缓冲 diff。固定版本的 adapter 会将每个较早 diff 的 `ts_init` 提升到 snapshot 时间。Recorder 会保留由此得到的 Native events。较旧修订版本的历史采集仍可能包含更早的 diff 时间戳；raw reader 和 ranged reader 继续支持这些发布顺序。
 
 原始采集和 `read_replay_windows` 会跨物理封存保留该顺序，不会重写时间戳、对源数据排序或合成连续性中断。窗口时间边界取观测到的时间戳最小值和最大值，而不是物理行的首尾时间戳。源重新初始化和已知记录 gap 仍保留各自独立的窗口边界。
 
@@ -206,21 +206,6 @@ Native callback 只负责准入工作。单调递增的入队时间戳会随每�
 
 同时只保留一个进行中的订阅写入。订阅 lane 为空之前，将命令和 Predict discovery 结果留在其有界 ingress 队列中。重连重放对每个期望的物理 topic 只包含一个 request；Predict snapshot confirmation 可能为保留的 handover 增加 release。因此，待处理工作受已注册 interests 和一个已准入命令限制，而不会成为持续 drain 的命令队列。不得生成 detached writer 或为每个 topic 创建一个 task。保留命令顺序、heartbeat 进展和各 venue 确认规则。
 使用 Native `send_text_on_connection` 绑定发送，并将完成结果同时与观测到的 session epoch 及 transport 当前 epoch 比较。应用 heartbeat 使用独立的单个在途 control future，不会等待订阅配额。丢弃过期的完成结果。重连时协调当前期望状态；不得盲目重放旧 unsubscribe 或同一连接上状态不确定的写入。数据订阅恢复独立于 execution-command 恢复，且不授权重新提交状态未知的订单。
-
-## 实现与证据
-
-| 边界 | 实现 | 回归测试覆盖 |
-| --- | --- | --- |
-| Native batch 准入 | Predict `data/lifecycle.rs`；Extended 和 Lighter Binary `data.rs` | 完全占用/关闭的队列、无效的中间成员、Native subscription-set 重试及全局拒绝 |
-| Predict 期望所有权和源生命周期 | `data/runtime.rs`、`data/dispatch.rs` | 已接受 release 后出现真实终态写入失败；共享和最后一个 owner；空/相同/较旧订单簿；较晚结果和真实重连 |
-| 公开发送调度 | 每个 venue 的 WS session | Native Lighter 配额耗尽时，数据、heartbeat 和取消仍可推进；ingress 有界；两种 transport backend |
-| 策略和记录 | Predict `quote_rollover` 和可选的 `catalog_readback` tests | Rust Strategy depth/trade callbacks、共享物理流、采集轮换及 Native catalog 读回 |
-| 采集 worker 调度和负载 | Core `background.rs`、`metrics.rs`、`metrics_export.rs` | 独立的真实 worker flush/sync 截止时间、禁用 sync、writer 停滞时的负载/年龄、单调等待计时、JSON 和 Prometheus 观测 |
-| 分区故障通知 | Core `failures.rs`、`runtime.rs`；capture actor | 被拒绝和逐出的范围、有界历史和保守逐出处理、写入/control faults，以及通过 Native catalog 读回保留的无关 L2 deltas |
-| 重放连续性和初始化 | Core `replay.rs`、segment metadata、FIFO gap controls | 重复准入 gap、有界逐出 control、同时间帧、文件缺失、保留数据及缓存超前初始化 |
-| Native 策略 parity | Runtime adapter `tests/replay_windows.rs` | L2/成交和完整 depth/成交在 LiveNode 与 BacktestEngine 间的 callback/决策和迭代 parity；gap 后彼此独立的 engine |
-
-测试通过仅用于测试的生产发送 lane driver 推进私有 session；公开集成测试运行真实 session loop。历史合成采集保持不变；断言会明确迁移先前的 cancelled-owner policy。配额等待测试在原先阻塞式接收 loop 下会失败。其截止时间是正确性检查，不是主网延迟基准，也不表示 venue 更新频率发生变化。
 
 ## 采集资源所有权
 

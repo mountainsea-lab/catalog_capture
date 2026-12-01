@@ -1,6 +1,6 @@
-# Extended 公共数据采集设计
+# Extended 公共数据采集契约
 
-`nautilus-extended` crate 通过 Nautilus 接口提供公共市场数据。本文档定义线协议语义、状态所有权和生命周期要求。旧版 Extended 工作区仅提供协议参考，不作为链接依赖。
+`nautilus-extended` crate 通过 Nautilus 接口提供公共市场数据。本文档定义线协议语义、状态所有权和生命周期要求。
 
 ## 目标
 
@@ -31,43 +31,11 @@
 
 来源：[Extended API 文档](https://api.docs.extended.exchange/)。
 
-## SDK 与文档的权威范围
+## 传输与协议权威来源
 
-实现根据各来源的实际适用范围使用它们，而不将所有 SDK 视为可互换：
+每个 data client 使用一个多路复用 RPC v2 连接。官方 Python SDK 定义端点、selector 和 envelope；公共 API 参考定义 payload 字段。应直接解析 wire payload，包括绝对 delta quantity `c`，并为这些契约保留 fixture。
 
-| 来源 | 在本项目中的用途 | 边界 |
-|---|---|---|
-| 官方 API 文档 | v1 URL、消息类型、载荷字段语义、频率和订单簿重连规则 | 权威载荷契约 |
-| 官方 Python SDK (`x10xchange/python_sdk`) | RPC v2 端点、选择器、信封、生命周期意图和 REST 模型 | 权威 v2 线协议参考；不复制其生命周期实现和便捷订单簿辅助工具 |
-| 官方 TypeScript 示例 (`x10xchange/examples`) | REST 市场模式、订单构造和签名示例 | 没有完整公共市场数据 WebSocket 客户端；不是流适配器依赖 |
-| 旧版本地 Rust Extended 工作区 | 交叉核对 REST 命名和旧协议假设 | 仅作 REST 参考；绝不作为 crate 依赖 |
-
-官方 Python SDK 可用于比较生命周期行为。其 v1 客户端为每个主题打开一个连接，并将重连所有权留给调用方。其 RPC v2 客户端多路复用主题、保留订阅意图并在重连后重新订阅。SDK 未声明任一客户端已弃用，也未推荐其中一个优于另一个。
-
-SDK 的 `OrderbookQuantityModel` 仅公开 `p/q`，其便捷辅助工具会为增量累加 `q`。这不足以进行无损采集，因为官方线协议契约还公开 `c`；因此 Rust 适配器直接解析线协议信封并记录文档规定的绝对档位数量。在启用实时采集前，使用固件覆盖这一差异。
-
-最新检查的官方分支报告 SDK 版本为 2.6.0。其 RPC 测试面覆盖基本的 K 线订阅/消息/退订流程，但不覆盖重连、序列缺口、多主题排序、替换失败或过期响应。因此 SDK 对端点、选择器和信封形状具有权威性，但不能逐字照搬其可靠性实现。尤其是，Rust 适配器不得复制以下 SDK 行为：
-
-- 在全局序列状态完成串行化之前，以独立异步任务分派每一帧；
-- 在用于解析这些结果的接收循环运行前，等待重新订阅 RPC 结果；
-- 在序列中断回调后继续分派当前帧；
-- 一次重新订阅尝试失败时移除期望订阅；
-- 在场所确认前丢弃本地退订意图；
-- 记录解析/处理器失败后继续使用同一连接代。
-
-## 传输决策：仅 RPC v2
-
-适配器仅实现官方 SDK 的 RPC v2 公共流，不实现 v1 回退，也不公开用户可选的传输开关。Extended 当前未说明推荐哪种公共传输，也未说明 v1 已弃用；适配器根据 SDK 和主网证据选择 RPC v2：
-
-- 一个连接覆盖全部五个所需数据族，减少长期运行的多市场记录器的套接字/任务数量；
-- 官方 Python 客户端确认 RPC v2 围绕保留订阅意图和重连协调而设计，而 Nautilus 提供此处采用的更强实现原语；
-- 连接级序列为订单簿、成交、价格和资金费率事件提供统一完整性信号；
-- 主网 RPC v2 载荷符合 v1 载荷语义，并在对比探测中重建出相同的 BTC-USD 订单簿；
-- 只维护一种传输，使适配器只有一个订阅注册表、一种重连模型和一套固件。回退机制不能在记录期间静默切换序列语义。
-
-代价是恢复范围更大：一个连接缺口可能遗漏任意多路复用主题，因此适配器必须重启连接代，并阻断每个已订阅订单簿，直到其新快照到达。成交和价格事件无法由该快照回填；该缺口会被记录为健康状态不连续，供下游排除。
-
-RPC v2 尚未在公共 API 参考中说明。因此官方 Python SDK 是端点、选择器和信封形状的权威来源，而公共 v1 文档仍是载荷字段和订单簿语义的权威来源。SDK 重连代码是预期行为的证据，而非可靠性实现。实时固件和契约测试保护这一边界。
+连接序列失败会恢复整个 generation，并阻断每个订单簿直至其下一个 snapshot。订单簿恢复无法回填缺失的 trades 或 prices；应将该区间报告为 health discontinuity。
 
 ## RPC v2 线协议契约
 
@@ -95,7 +63,7 @@ wss://api.starknet.extended.exchange/stream.extended.exchange/v2/rpc
 
 在改变期望意图前，本地验证选择器值。这一点很必要，因为主网探测接受了有效请求，但在有限测试窗口内未响应无效订单簿深度。每个控制请求还有绑定 epoch 的超时；超时或写入完成情况不明确时，绝不提交新的实时状态。
 
-## Nautilus 适配器对齐
+## Native 集成
 
 实现直接使用持续维护的 Nautilus 网络和订阅原语，同时在正确范围内借鉴 Binance 订单簿恢复不变量：
 
@@ -110,19 +78,6 @@ wss://api.starknet.extended.exchange/stream.extended.exchange/v2/rpc
 | Binance `BookRecovery` 不变量 | 恢复只有一个所有者、尝试次数有界，过期工作无法接受/判定较新连接代失败 |
 
 不复用 Binance 的具体 `BookSyncTracker` 和 `BookRecovery` 类型。Binance 通过缓冲差异并衔接 REST 快照来恢复单个订单簿；Extended v2 恢复整个 RPC 连接并接收权威 WebSocket 快照。因此 Extended 的对应方案是一个连接恢复状态加每订单簿快照门控，而非每个订单簿一个独立恢复任务。
-
-实现应针对本仓库固定的 Nautilus 修订版本审查以下上游源码区域：
-
-| 上游源码 | 复用或改造的契约 |
-|---|---|
-| `crates/network/src/websocket/client.rs` | 连接 epoch、重连句柄和 epoch 绑定控制写入 |
-| `crates/network/src/websocket/subscription.rs` | 期望/已确认/待处理订阅所有权及引用计数 |
-| `crates/live/src/book/snapshot.rs` | 快照门控和待处理快照超时语义 |
-| `crates/live/src/book/recovery.rs` | 单一恢复所有者、有界恢复和过期工作拒绝 |
-| `crates/adapters/binance/src/book/sync.rs` | 串行验证、同步和发布 |
-| `crates/adapters/binance/src/book/recovery.rs` | 恢复尝试所有权；不采用 Binance 的 REST 快照算法 |
-
-这是语义比较，而非源码复制。Extended 选择器、全局序列、重放行为和快照规则仍为场所特有。
 
 规范数据遵循与 Binance 相同的解析器约定：
 
@@ -148,7 +103,7 @@ wss://api.starknet.extended.exchange/stream.extended.exchange/v2/rpc
 
 适配器在一个所有者任务上处理连接状态。解析工作可以使用辅助工具，但状态变更和事件发布在该任务上保持有序；序列验证周围不会为每帧生成任务。
 
-## 最快通道策略
+## 订阅范围
 
 记录器使用一个 RPC 连接，并按请求的市场订阅，首个版本不使用全市场选择器。这在保留全局连接序列的同时，使场所标识、订阅所有权和 catalog 分区保持明确。
 
@@ -162,7 +117,7 @@ instrument_id = "BTC-USD-PERP.EXTENDED"
 book_type = "L2_MBP"
 ```
 
-## 订阅和连接代生命周期
+## 订阅生命周期
 
 一个处理器任务拥有 RPC 请求关联、全局序列验证、订阅状态和路由。生命周期如下：
 
@@ -227,7 +182,7 @@ Nautilus id:     BTC-USD-PERP.EXTENDED
 
 品种刷新可以替换现有 ID 的元数据并发出 `Instrument` 事件。不得向永续合约采集计划静默添加现货或 RFQ 品种。
 
-## 数据保真度决策
+## 数据映射
 
 | 数据族 | `ts_event` 来源 | `ts_init` 来源 |
 |---|---|---|
@@ -264,43 +219,14 @@ RPC v2 会在订阅时重放近期成交。主网测试返回一个升序的 50 
 
 当前公共 WebSocket 契约未定义单独的 ticker 或未平仓量流。成交、标记价格、指数价格和资金费率是此集成的规范实时数据族。市场统计和未平仓量历史是 REST 数据，特意排除在范围外，不会虚构为伪 ticker 通道。
 
-## 仓库结构
+## 集成
 
-添加一个小型功能门控适配器 crate，而非将场所协议代码放入 CLI：
-
-```text
-crates/nautilus-extended/
-├── Cargo.toml
-└── src/
-    ├── lib.rs
-    ├── common.rs
-    ├── config.rs
-    ├── data.rs
-    ├── factories.rs
-    ├── http.rs
-    └── websocket/
-        ├── mod.rs
-        ├── messages.rs
-        └── parse.rs
-```
-
-`websocket/mod.rs` 拥有连接 epoch、全局序列、RPC 请求关联、订阅生命周期、快照门控和重连处理。`messages.rs` 仅拥有线协议信封和类型化主题/请求标识；`parse.rs` 将场所载荷转换为规范 Nautilus 数据。适配器保留在这三个面向生命周期的模块中，直到其行为规模足以证明进一步拆分的合理性。
-
-公共名称遵循持续维护的适配器约定：`ExtendedInstrumentProviderConfig`、`ExtendedDataClientConfig`、`ExtendedHttpClient`、`ExtendedDataClient` 和 `ExtendedDataClientFactory`。`lib.rs` 重新导出 runner 使用的公共构造接口。场所协议代码绝不依赖 `catalog-capture-*`；记录器只是适配器的一个消费者。
-
-当前适配器特意不提供执行、签名、账户、K 线、BBO 或 Python 绑定接口。CLI 在 `venue-extended` 后链接该 crate；`all-venues` 包含它，而精简生产构建可以显式选择它：
+Venue 协议和生命周期状态属于 `crates/nautilus-extended`。CLI 在 `venue-extended` feature 后注册 `ExtendedDataClientFactory`，并拥有 capture 配置。Adapter 不依赖 `catalog-capture-*`。
 
 ```bash
 ./scripts/cargo.sh build --release -p catalog-capture-cli \
   --no-default-features --features venue-extended
 ```
-
-CLI 添加内容仅限：
-
-- `VenueRuntimeConfig::Extended { id, environment }`；
-- `kind = "extended"` 解析和验证；
-- 在 `LiveNode` builder 中注册 `ExtendedDataClientFactory`；
-- Extended 示例和一个仅公共数据、功能门控的集成测试。
 
 ## 失败、重连和关闭
 
@@ -331,53 +257,11 @@ CLI 添加内容仅限：
 
 原始帧固件覆盖连接全局排序、重复的初始成交重放、重复订阅导致的订单簿替换和精确的大成交 ID。快照档位与增量保留各自不同的线协议形状。场所时间戳可能领先本地摄取时间，不得钳制。短期协议探测确定线协议语义；无人值守稳定性需要单独的浸泡和恢复检查。
 
-## 验证契约
+## 验证
 
-回归和实时验证契约仍为：
+离线测试覆盖精确 selector 和 ACK identity、引用计数、过期 epoch、重连、连接全局排序、订单簿初始化和替换、绝对数量、成交重放去重、时间戳映射以及有界队列故障。执行方法参见[测试指南](../../tests/README.md)。
 
-- 市场到品种的标识和精度；
-- 精确的 RPC 选择器、规范主题 ID 以及 ACK/错误关联；
-- 协议 Ping/Pong 不计入 RPC 序列和应用数据路由；
-- 死节点超时和每订单簿过期配置；
-- 两个本地所有者只产生一次物理订阅，且仅最终释放才产生退订；
-- 过期 ACK 和旧 epoch 数据无法改变当前连接代；
-- 匹配订阅 ACK 前到达的流数据以关闭方式拒绝；
-- 重连在等待重新订阅 ACK 前启动接收所有者；
-- 重新订阅失败时保留期望意图，以进行有界重试；
-- 订阅/退订 ACK 主题不匹配会导致协调失败；
-- 快照标志和 `CLEAR + levels` 重建；
-- 快照绝对 `q`，以及增量绝对 `c` 与有符号变化量 `q`；
-- 数量为零时删除；
-- 忽略空增量且不清空订单簿；
-- 第二个周期快照重置托管订单簿；
-- 接受来自非订单簿主题的初始 `seq = 0`；
-- 接受跨多个市场和数据族交错的全局序列；
-- 全局 `seq + 1` 连续时接受每主题序列缺口；
-- 拒绝全局重复、缺口和乱序序列；
-- 未知主题、主题/载荷市场不匹配和解析器失败会在后续旧连接代事件可以发布前请求重连；
-- 重连代要求每个期望订单簿均有新快照；
-- 重复物理订阅会在 mock 中产生替换快照，因此引用计数测试不会空洞地通过；
-- 抑制冷启动成交重放、对重连重放去重，并按事件顺序发出未见成交；
-- 精确保留大于 `2^53` 的成交 ID；
-- 标记价格 `data.ts = 0` 回退到信封 `ts`，且不钳制到 `ts_init`；
-- 资金费率时间戳/费率映射；
-- 有界原始队列溢出成为健康/重连失败。
-
-实时探测应短时间、有界地记录一个选定永续合约，然后使用现有 Rust `validate-order-book` 命令证明：
-
-```text
-snapshot batches > 0
-source sequence strictly increases per instrument
-connection-level sequence gap metric remains zero
-every desired subscription receives its matching ACK
-forced reconnect yields one fresh snapshot per desired book
-trade replay creates no duplicate TradeTick IDs
-ParquetCatalog read succeeds
-OrderBook::apply_deltas succeeds
-final book is non-empty when the venue stream supplied levels
-```
-
-资金费率路径还需要运行足够长的时间，以观察至少一个真实的每小时事件。多市场验证必须保持相同的订阅和重放不变量。
+公共 smoke 必须验证已接受订阅、强制重连后的新 snapshot、严格递增的规范订单簿序列、唯一 trade ID、Native catalog readback 和已填充的托管订单簿。资金费率验证需要包含实际资金费率事件的观测窗口。短期协议探测不能证明无人值守稳定性，也不能证明中断期间的完整性。
 
 ## 支持范围
 

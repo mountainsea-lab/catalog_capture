@@ -12,7 +12,7 @@ make test
 ./scripts/cargo.sh check -p catalog-capture-core --lib
 ```
 
-Rust 1.99.1、rustfmt 和 Clippy 由 rustup 按照 `rust-toolchain.toml` 的规定提供。安装项目 Cargo 不会改变其他仓库的工具链。
+Rust 1.100.1、rustfmt 和 Clippy 由 rustup 按照 `rust-toolchain.toml` 的规定提供。安装项目 Cargo 不会改变其他仓库的工具链。
 
 ## 磁盘空间的去向
 
