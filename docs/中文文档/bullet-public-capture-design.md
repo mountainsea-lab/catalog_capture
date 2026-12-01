@@ -20,7 +20,7 @@
 - [Bullet Rust SDK 0.0.48，固定版本源码](https://github.com/bulletxyz/bullet-rust-sdk/tree/79e25490d6de2acf9a25d02a791f1f7745950ef5)：`rust/src/ws/topics.rs`、`models.rs` 和 `rust/openapi.json`。
 - [补充线路接口](https://github.com/bulletxyz/bullet-ws-interface/blob/6c8c6339344adccb5f327ae9df5f0856b37538db/src/server.rs)：经过独立审查的线路类型和上游成交夹具；不声称其为 SDK 依赖解析出的修订版本。
 - 官方 [WS 参考](https://tradingapi.bullet.xyz/docs/ws/)、[REST 参考](https://tradingapi.bullet.xyz/docs/rest)和[连接参考](https://tradingapi.bullet.xyz/docs/connectivity.html)。
-- [版本化夹具来源记录](../../crates/nautilus-bullet/test_data/README.md)。
+- [版本化夹具来源记录](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-bullet/test_data/README.md)。
 
 实时资金费率 API 包含固定 SDK 模式中缺失的必需乘数/价差字段。缺少字段时解析失败，而不会填入默认值。
 

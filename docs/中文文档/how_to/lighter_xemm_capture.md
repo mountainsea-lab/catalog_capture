@@ -1,6 +1,6 @@
 # Lighter XEMM 录制
 
-使用 [`capture.lighter-xemm-openai-anthropic.toml`](../../../examples/capture.lighter-xemm-openai-anthropic.toml) 从 Lighter 和 Robinhood Chain 两个部署录制相同的永续合约代码，用于跨交易场所做市。
+使用 [`capture.lighter-xemm-openai-anthropic.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.lighter-xemm-openai-anthropic.toml) 从 Lighter 和 Robinhood Chain 两个部署录制相同的永续合约代码，用于跨交易场所做市。
 
 ## 交易场所分离
 

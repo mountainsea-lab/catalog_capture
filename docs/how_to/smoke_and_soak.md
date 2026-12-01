@@ -41,7 +41,7 @@ make smoke-soak   # 180s daily-live preset
 | RSS | under VM budget |
 | request metrics | polls/rows grow; timeouts ≈ 0 |
 
-Enable metrics with `runtime.metrics.enabled`. See the [test guide](../../tests/README.md)
+Enable metrics with `runtime.metrics.enabled`. See the [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/tests/README.md)
 for probe options and the [memory profiling guide](memory_profiling.md) for
 investigating sustained backlog or RSS growth.
 

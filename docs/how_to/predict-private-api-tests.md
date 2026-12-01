@@ -4,7 +4,7 @@ Use offline tests for routine development and explicitly selected read-only
 probes for credential and venue calibration. Order-write runs are a separate,
 supervised operation. Current API support and ownership are described in the
 [adapter contract](../predict-execution-adapter-design.md); test layers and fixture
-policy are in the [test guide](../../crates/nautilus-predict/tests/README.md).
+policy are in the [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md).
 
 ## Local configuration
 

@@ -259,7 +259,7 @@ Venue 协议和生命周期状态属于 `crates/nautilus-extended`。CLI 在 `ve
 
 ## 验证
 
-离线测试覆盖精确 selector 和 ACK identity、引用计数、过期 epoch、重连、连接全局排序、订单簿初始化和替换、绝对数量、成交重放去重、时间戳映射以及有界队列故障。执行方法参见[测试指南](../../tests/README.md)。
+离线测试覆盖精确 selector 和 ACK identity、引用计数、过期 epoch、重连、连接全局排序、订单簿初始化和替换、绝对数量、成交重放去重、时间戳映射以及有界队列故障。执行方法参见[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/tests/README.md)。
 
 公共 smoke 必须验证已接受订阅、强制重连后的新 snapshot、严格递增的规范订单簿序列、唯一 trade ID、Native catalog readback 和已填充的托管订单簿。资金费率验证需要包含实际资金费率事件的观测窗口。短期协议探测不能证明无人值守稳定性，也不能证明中断期间的完整性。
 

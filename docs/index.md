@@ -10,7 +10,7 @@ how-to / reference); protocol design records are listed separately.
 |-----|---------|
 | [Installation](getting_started/installation.md) | Sibling `nautilus_trader`, toolchain, build |
 | [Quickstart](getting_started/quickstart.md) | Validate + first run |
-| [Examples](../examples/README.md) | TOML profiles |
+| [Examples](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/README.md) | TOML profiles |
 
 ## How-to (operators)
 
@@ -64,11 +64,11 @@ boundaries. They are not operator runbooks.
 ## Reference
 
 - [CLI](reference/cli.md)
-- [Predict adapter tests](../crates/nautilus-predict/tests/README.md)
+- [Predict adapter tests](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)
 - [Inventory-unit commissions](reference/quantity-commission.md)
 - [Predict execution internals](reference/predict-execution-internals.md)
 - [Predict adapter validation](reference/predict-validation.md)
-- Core API: [crates/catalog-capture-core/README.md](../crates/catalog-capture-core/README.md)
+- Core API: [crates/catalog-capture-core/README.md](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-core/README.md)
 
 ## Scripts
 

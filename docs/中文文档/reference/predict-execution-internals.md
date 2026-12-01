@@ -1,6 +1,6 @@
 # Predict 执行内部机制
 
-本参考介绍组件所有权和运行时行为。受支持的命令和场所语义由[适配器契约](../predict-execution-adapter-design.md)定义。可复现检查和来源沿袭见[验证参考](predict-validation.md)及[测试指南](../../../crates/nautilus-predict/tests/README.md)。
+本参考介绍组件所有权和运行时行为。受支持的命令和场所语义由[适配器契约](../predict-execution-adapter-design.md)定义。可复现检查和来源沿袭见[验证参考](predict-validation.md)及[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)。
 
 ## 组件装配
 
@@ -113,7 +113,7 @@ Submit、cancel 和 QueryOrder 使用有界的一次性工作线程。工作线�
 
 ## 性能和保留边界
 
-签名和不可变快照构造在共享注册锁之前进行。任何网络 await 都不会持有这些保护。可选遥测测量账户锁等待和完整注册，包括嵌套等待和索引更新；样本在释放保护后发布。禁用遥测时不会读取测量时钟。[基准导出器](../../../crates/nautilus-predict/tests/README.md#benchmarks-and-explicit-json-exporters)分别测量准备、HTTP 和回调。
+签名和不可变快照构造在共享注册锁之前进行。任何网络 await 都不会持有这些保护。可选遥测测量账户锁等待和完整注册，包括嵌套等待和索引更新；样本在释放保护后发布。禁用遥测时不会读取测量时钟。[基准导出器](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md#benchmarks-and-explicit-json-exporters)分别测量准备、HTTP 和回调。
 
 钱包规范化借用已应用/排队索引。冷证据验证、大型报告终结、Native 物理清除和最终大型对象释放仍为线性成本。后台 HTTP 不会隔离 Native 核心线程上的同步终结。一次有界淘汰扫描并不保证恒定内存或严格的回调暂停上限。
 

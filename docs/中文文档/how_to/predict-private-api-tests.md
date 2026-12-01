@@ -1,6 +1,6 @@
 # Predict 私有 API 校准
 
-日常开发使用离线测试；凭据和交易场所校准则使用显式选择的只读探针。订单写入运行是另一项需要监督的操作。当前 API 支持范围和所有权见[适配器契约](../predict-execution-adapter-design.md)；测试分层和 fixture 策略见[测试指南](../../../crates/nautilus-predict/tests/README.md)。
+日常开发使用离线测试；凭据和交易场所校准则使用显式选择的只读探针。订单写入运行是另一项需要监督的操作。当前 API 支持范围和所有权见[适配器契约](../predict-execution-adapter-design.md)；测试分层和 fixture 策略见[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)。
 
 ## 本地配置
 

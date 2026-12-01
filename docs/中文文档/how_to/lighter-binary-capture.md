@@ -13,7 +13,7 @@
 ./target/debug/catalog-capture-cli run --config examples/capture.lighter-updown-15m.toml
 ```
 
-[自动录制配置](../../../examples/capture.lighter-updown-15m.toml)无需工具 ID 即可录制 BTC 和 ETH。它会一直运行直到收到 Ctrl+C 或 SIGTERM，并使用分段模式。只通过 `tag` 选择序列：
+[自动录制配置](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.lighter-updown-15m.toml)无需工具 ID 即可录制 BTC 和 ETH。它会一直运行直到收到 Ctrl+C 或 SIGTERM，并使用分段模式。只通过 `tag` 选择序列：
 
 ```toml
 [[capture.lighter_updown]]
@@ -95,7 +95,7 @@ LIGHTER_TEST_GENERATIONS=3 \
 
 ## 固定市场诊断
 
-显式的工具选择器仍受支持，用于有针对性的诊断。[静态选择器测试夹具](../../../crates/catalog-capture-cli/test_data/lighter_binary_fixed.toml)包含的历史 ID 仅用于配置回归测试；它不是运维人员使用的录制配置。诊断运行需要将每个 ID 替换为 `/api/v1/events` 中当前处于观测期、且其精确起始价格观测值可用的市场。固定市场模式不会自动替换 ID。请使用上面的自动配置进行持续录制。
+显式的工具选择器仍受支持，用于有针对性的诊断。[静态选择器测试夹具](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-cli/test_data/lighter_binary_fixed.toml)包含的历史 ID 仅用于配置回归测试；它不是运维人员使用的录制配置。诊断运行需要将每个 ID 替换为 `/api/v1/events` 中当前处于观测期、且其精确起始价格观测值可用的市场。固定市场模式不会自动替换 ID。请使用上面的自动配置进行持续录制。
 
 ## 协议参考
 

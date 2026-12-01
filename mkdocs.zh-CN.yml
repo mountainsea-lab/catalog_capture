@@ -1,0 +1,99 @@
+site_name: Catalog Capture 中文文档
+site_url: https://mountainsea-lab.github.io/catalog_capture/zh-CN/
+repo_url: https://github.com/mountainsea-lab/catalog_capture
+repo_name: mountainsea-lab/catalog_capture
+edit_uri: edit/main/docs/中文文档/
+
+docs_dir: docs/中文文档
+site_dir: site/zh-CN
+strict: true
+use_directory_urls: true
+
+exclude_docs: |
+  中文文档翻译.txt
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 切换至深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 切换至浅色模式
+
+extra:
+  alternate:
+    - name: English
+      link: /catalog_capture/en/
+      lang: en
+    - name: 简体中文
+      link: /catalog_capture/zh-CN/
+      lang: zh
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - 首页: index.md
+  - 入门:
+      - 安装: getting_started/installation.md
+      - 快速开始: getting_started/quickstart.md
+  - 操作指南:
+      - 构建大小: how_to/build_size.md
+      - Bullet 采集: how_to/bullet-capture.md
+      - 云端采集: how_to/cloud_capture.md
+      - 凭据: how_to/credentials.md
+      - HIP-4 采集: how_to/hip4_capture.md
+      - Lighter 二进制采集: how_to/lighter-binary-capture.md
+      - Lighter XEMM 采集: how_to/lighter_xemm_capture.md
+      - 匹配体育赛事采集: how_to/matched-sports-capture.md
+      - 内存分析: how_to/memory_profiling.md
+      - Predict 市场数据: how_to/predict-market-data.md
+      - Predict 私有 API 测试: how_to/predict-private-api-tests.md
+      - 从目录运行 Rust 回测: how_to/rust_backtest_from_catalog.md
+      - 冒烟与浸泡测试: how_to/smoke_and_soak.md
+      - 无人值守采集: how_to/unattended_capture.md
+  - 概念:
+      - 架构: concepts/architecture.md
+      - 目录布局: concepts/catalog_layout.md
+      - 自定义数据: concepts/custom_data.md
+      - 刷新与轮换: concepts/flush_and_rotation.md
+      - 匹配体育赛事发现: concepts/matched-sports-discovery.md
+      - 分段生命周期: concepts/segment_lifecycle.md
+  - 设计记录:
+      - Bullet 公共采集: bullet-public-capture-design.md
+      - 扩展公共采集: extended-public-capture-design.md
+      - Predict 执行适配器: predict-execution-adapter-design.md
+  - 开发者指南:
+      - 环境设置: developer_guide/environment_setup.md
+      - Pre-commit: developer_guide/pre_commit.md
+      - 实时适配器: developer_guide/realtime-adapters.md
+  - 参考:
+      - CLI: reference/cli.md
+      - Predict 执行内部机制: reference/predict-execution-internals.md
+      - Predict 验证: reference/predict-validation.md
+      - 数量与佣金: reference/quantity-commission.md

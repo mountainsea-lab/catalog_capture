@@ -479,7 +479,7 @@ wire semantics; unattended stability requires separate soak and recovery checks.
 Offline tests cover exact selectors and ACK identities, reference counting,
 stale epochs, reconnect, connection-global sequencing, book initialization and
 replacement, absolute quantities, trade replay deduplication, timestamp mapping
-and bounded-queue failures. Use the [test guide](../tests/README.md) for execution.
+and bounded-queue failures. Use the [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/tests/README.md) for execution.
 
 A public smoke must verify accepted subscriptions, fresh snapshots after forced
 reconnect, strictly increasing canonical book sequences, unique trade IDs,

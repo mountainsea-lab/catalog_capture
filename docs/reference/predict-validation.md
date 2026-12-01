@@ -2,7 +2,7 @@
 
 Behavior is defined by the [execution contract](../predict-execution-adapter-design.md)
 and [market-data guide](../how_to/predict-market-data.md). Runnable commands and
-focused regression groups are in the [test guide](../../crates/nautilus-predict/tests/README.md).
+focused regression groups are in the [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md).
 
 ## Dependency contract
 
@@ -40,7 +40,7 @@ for the maintained timing rules.
 ## Evidence integrity
 
 Sanitized regression inputs are indexed by
-[evidence_manifest.json](../../crates/nautilus-predict/tests/fixtures/evidence_manifest.json).
+[evidence_manifest.json](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/fixtures/evidence_manifest.json).
 Keep original primary fixtures immutable. Synthetic schedules and locally rebound
 identity/time are derived replay, even when economics come from real fills.
 Historical captures apply to their recorded revision and do not validate a newer

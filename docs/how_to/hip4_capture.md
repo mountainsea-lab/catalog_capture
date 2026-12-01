@@ -16,7 +16,7 @@ queued data was flushed and the Parquet writer closed. Coincident interval
 flushes cannot replace that operation. New parts open lazily on the next event.
 
 For a fixed-perpetual book capture using the same hourly file boundary, use
-[`capture.binance-lighter-btc-sol-perp-books.toml`](../../examples/capture.binance-lighter-btc-sol-perp-books.toml).
+[`capture.binance-lighter-btc-sol-perp-books.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.binance-lighter-btc-sol-perp-books.toml).
 It records Binance BTC/SOL USD-M and Lighter SOL perpetual `book_deltas`
 plus trade ticks and seals segments each UTC hour. The Lighter adapter bootstraps
 its instrument registry and publishes the initial snapshot before incremental
@@ -108,7 +108,7 @@ changed its published metadata fields.
 
 ### BTC/ETH 15-minute rolling capture
 
-Use [`capture.hyperliquid-hip4-15m.toml`](../../examples/capture.hyperliquid-hip4-15m.toml)
+Use [`capture.hyperliquid-hip4-15m.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.hyperliquid-hip4-15m.toml)
 for Outcome.xyz (`venue:out`) mainnet markets and continuous Binance BTC/ETH
 USD-M perpetual L2/trades. Requires `venue-hyperliquid,venue-binance`.
 The profile also records Hyperliquid BTC/ETH perpetual mark and index prices.
@@ -141,7 +141,7 @@ entries can coexist with rolling selectors, in separate table entries.
 Existing configurations must add these explicit tables to retain their selected
 streams. The standalone rolling profile includes all three.
 
-[`capture.hip4-binance-btc-eth.toml`](../../examples/capture.hip4-binance-btc-eth.toml)
+[`capture.hip4-binance-btc-eth.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.hip4-binance-btc-eth.toml)
 combines HIP-4 BTC/ETH current YES/NO BBO and trades, Hyperliquid BTC/ETH perpetual
 mark prices, Predict BTC/ETH 15m YES depth and trades with both instrument
 definitions, and Binance BTC/ETH Spot SBE L2 deltas and trades. It requires

@@ -28,7 +28,7 @@ The [capture guide](how_to/bullet-capture.md) contains configuration and checks.
 - Official [WS reference](https://tradingapi.bullet.xyz/docs/ws/),
   [REST reference](https://tradingapi.bullet.xyz/docs/rest) and
   [connectivity reference](https://tradingapi.bullet.xyz/docs/connectivity.html).
-- [Versioned fixture provenance](../crates/nautilus-bullet/test_data/README.md).
+- [Versioned fixture provenance](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-bullet/test_data/README.md).
 
 The live funding API includes required multiplier/spread fields absent from the
 pinned SDK schema. Missing fields fail parsing rather than receiving defaults.

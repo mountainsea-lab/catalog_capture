@@ -40,3 +40,6 @@ env/
 *.keystore
 *.credentials.toml
 secrets/
+
+/site/
+/.venv-docs/

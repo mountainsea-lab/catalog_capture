@@ -36,7 +36,7 @@ make smoke-soak   # 180s daily-live preset
 | RSS | 低于 VM 预算 |
 | 请求指标 | 轮询数/行数增长；超时约为 0 |
 
-通过 `runtime.metrics.enabled` 启用指标。探针选项请参阅[测试指南](../../../tests/README.md)，调查持续积压或 RSS 增长请参阅[内存分析指南](memory_profiling.md)。
+通过 `runtime.metrics.enabled` 启用指标。探针选项请参阅[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/tests/README.md)，调查持续积压或 RSS 增长请参阅[内存分析指南](memory_profiling.md)。
 
 ## 多交易场所 segment 检查清单（`capture.multi-venue-mainnet.toml`）
 

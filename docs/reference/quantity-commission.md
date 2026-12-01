@@ -128,7 +128,7 @@ exact net close, 18-decimal fees and holdings, duplicate reports, JSON/Arrow rep
 sub-display-unit expenses and unsupported gross projection. They use loopback
 HTTP/WS/RPC and recorded economics, without funded venue orders.
 
-Run the commands in the [test guide](../../crates/nautilus-predict/tests/README.md).
+Run the commands in the [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md).
 Historical prototype captures retain their source revision and cost convention;
 they do not validate the current implementation.
 

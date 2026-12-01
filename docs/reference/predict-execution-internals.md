@@ -4,7 +4,7 @@ This reference describes component ownership and runtime behavior. Supported
 commands and venue semantics are defined by the
 [adapter contract](../predict-execution-adapter-design.md). Reproducible checks
 and source provenance are in the [validation reference](predict-validation.md)
-and [test guide](../../crates/nautilus-predict/tests/README.md).
+and [test guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md).
 
 ## Component assembly
 
@@ -170,7 +170,7 @@ Signing and immutable snapshot construction occur before shared registration
 locks. No network await holds those guards. Optional telemetry measures account
 lock wait and complete registration, including nested waits and index updates;
 samples publish after guard release. Disabled telemetry reads no measurement
-clock. The [benchmark exporters](../../crates/nautilus-predict/tests/README.md#benchmarks-and-explicit-json-exporters)
+clock. The [benchmark exporters](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md#benchmarks-and-explicit-json-exporters)
 separate preparation, HTTP and callback measurements.
 
 Wallet normalization borrows applied/queued indexes. Cold evidence validation,

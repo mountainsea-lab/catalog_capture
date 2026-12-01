@@ -1,6 +1,6 @@
 # 录制与重放 Bullet 公共数据
 
-[BTC 配置](../../../examples/capture.bullet-btc-perp.toml)会录制元数据、显式 top-20 L2、聚合成交、标记/指数价格、已结算的每小时总资金费率，以及每五秒一次的资金费率估算。该配置无需凭据。[协议契约](../bullet-public-capture-design.md)定义了序列、精度、时间戳、费率基准和恢复行为。
+[BTC 配置](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bullet-btc-perp.toml)会录制元数据、显式 top-20 L2、聚合成交、标记/指数价格、已结算的每小时总资金费率，以及每五秒一次的资金费率估算。该配置无需凭据。[协议契约](../bullet-public-capture-design.md)定义了序列、精度、时间戳、费率基准和恢复行为。
 
 ## 运行录制器
 
@@ -10,7 +10,7 @@
 ./target/debug/catalog-capture-cli run --config examples/capture.bullet-btc-perp.toml
 ```
 
-该配置会持续运行，直至被停止。如需有限时长的运行，请复制该 TOML，设置 `runtime.capture_seconds`，并使用一个全新的绝对路径 `output.catalog_uri`。[仅资金费率配置](../../../examples/capture.bullet-btc-funding.toml)会录制元数据、已结算费率和估算值，而不订阅市场数据。
+该配置会持续运行，直至被停止。如需有限时长的运行，请复制该 TOML，设置 `runtime.capture_seconds`，并使用一个全新的绝对路径 `output.catalog_uri`。[仅资金费率配置](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bullet-btc-funding.toml)会录制元数据、已结算费率和估算值，而不订阅市场数据。
 
 ## 通过单个 Native BacktestEngine 读取
 
@@ -90,4 +90,4 @@ python tests/bullet_soak_evidence.py --catalog /absolute/path/data/CATALOG \
 python -m unittest discover -s tests -p test_bullet_soak_evidence.py
 ```
 
-夹具及其来源记录位于适配器的[测试数据指南](../../../crates/nautilus-bullet/test_data/README.md)。运行产生的目录、日志和测量结果应放在被忽略的 `data/` 中，而不是纳入版本控制的报告中。
+夹具及其来源记录位于适配器的[测试数据指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-bullet/test_data/README.md)。运行产生的目录、日志和测量结果应放在被忽略的 `data/` 中，而不是纳入版本控制的报告中。

@@ -14,7 +14,7 @@ Keep the pressure limits enabled and sample before and after several market
 rollovers and at the same phase of successive seal intervals.
 
 - For local mixed capture, copy
-  [`capture.predict-binance-bitfinex-btc.toml`](../../examples/capture.predict-binance-bitfinex-btc.toml)
+  [`capture.predict-binance-bitfinex-btc.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.predict-binance-bitfinex-btc.toml)
   to a scratch directory. Keep Predict BTC 5m/15m and Bitfinex BTC/USDT L3.
   Change the Binance venue to `kind = "binance_futures"` with
   `product_type = "usd_m"`, change the instrument IDs to `BTCUSDT-PERP.BINANCE`,
@@ -24,7 +24,7 @@ rollovers and at the same phase of successive seal intervals.
   target Linux host. Compare Binance alone with mixed capture under the same
   settings. The local futures feed exercises rollover and writing at a different
   load from Spot SBE.
-- For Bitfinex alone, use the [L3 example](../../examples/capture.bitfinex-spot-l3.toml).
+- For Bitfinex alone, use the [L3 example](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bitfinex-spot-l3.toml).
   A short seal interval can exercise the same file handoff as an hourly cut.
 
 Compare OS RSS with `native_data_queue_depth`, the changes in

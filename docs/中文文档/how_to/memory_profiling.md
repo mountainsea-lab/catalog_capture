@@ -6,9 +6,9 @@
 
 记录录制器和 Nautilus 的修订版、主机、启用的交易场所、数据源模式、持续时间和封存计划。使用有界的运行和单独的目录。保持压力限制启用，并在多次市场轮转之前和之后，以及在连续封存间隔的相同阶段进行采样。
 
-- 对于本地混合录制，将 [`capture.predict-binance-bitfinex-btc.toml`](../../../examples/capture.predict-binance-bitfinex-btc.toml) 复制到一个临时目录。保留 Predict BTC 5m/15m 和 Bitfinex BTC/USDT L3。将 Binance 交易场所改为 `kind = "binance_futures"` 并设置 `product_type = "usd_m"`，将工具 ID 改为 `BTCUSDT-PERP.BINANCE`，并设置 Binance L2 `depth = 50`。按照[凭据指南](credentials.md)提供 Predict 凭据。
+- 对于本地混合录制，将 [`capture.predict-binance-bitfinex-btc.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.predict-binance-bitfinex-btc.toml) 复制到一个临时目录。保留 Predict BTC 5m/15m 和 Bitfinex BTC/USDT L3。将 Binance 交易场所改为 `kind = "binance_futures"` 并设置 `product_type = "usd_m"`，将工具 ID 改为 `BTCUSDT-PERP.BINANCE`，并设置 Binance L2 `depth = 50`。按照[凭据指南](credentials.md)提供 Predict 凭据。
 - 对于 Binance Spot SBE 事故，请使用原始的 SBE 订阅和目标 Linux 主机。在相同设置下，比较仅 Binance 与混合录制。本地期货数据源以不同于 Spot SBE 的负载来测试轮转和写入。
-- 对于仅 Bitfinex，请使用 [L3 示例](../../../examples/capture.bitfinex-spot-l3.toml)。较短的封存间隔可以测试与按小时切分相同的文件交接。
+- 对于仅 Bitfinex，请使用 [L3 示例](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bitfinex-spot-l3.toml)。较短的封存间隔可以测试与按小时切分相同的文件交接。
 
 将操作系统 RSS 与 `native_data_queue_depth`、`native_data_dispatched` 和 `native_data_busy_ns` 的变化量，以及写入器队列、进行中和已缓冲字节计数器进行比较。在 macOS 上使用 `ps -o rss= -p "$pid"` 获取以 KiB 为单位的当前 RSS，因为录制器在 macOS 上的 RSS 指标报告的是峰值。在 macOS 上，`vmmap -summary "$pid"` 还可以显示分配器和内存映射类别。
 

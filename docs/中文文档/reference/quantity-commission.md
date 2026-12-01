@@ -56,7 +56,7 @@ Native 关闭 API 向下取整到工具增量并保留尘埃。精确的 18 位�
 
 离线测试覆盖 REST 和钱包费用映射、订阅者可见净持仓、总量完成、不同价格的成交、部分退出及后续购入、精确净平仓、18 位小数费用和持有量、重复报告、JSON/Arrow 重放、低于显示单位的费用，以及不支持的总量投影。它们使用环回 HTTP/WS/RPC 和记录的经济数据，不下达有资金的场所订单。
 
-运行[测试指南](../../../crates/nautilus-predict/tests/README.md)中的命令。历史原型采集保留其源修订版本和成本约定；它们不能验证当前实现。
+运行[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)中的命令。历史原型采集保留其源修订版本和成本约定；它们不能验证当前实现。
 
 ### 终态对账
 

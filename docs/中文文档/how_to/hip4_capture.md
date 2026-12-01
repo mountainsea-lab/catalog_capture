@@ -6,7 +6,7 @@
 
 文件边界遵循 actor 的处理顺序，而不是按交易所事件时间分桶；迟到的交易场所事件保留其原始 `ts_event`。封存回复确认排队中的数据已刷新且 Parquet 写入器已关闭。恰好同时发生的定时刷新不能替代该操作。新的分段文件会在下一个事件到来时惰性打开。
 
-对于使用相同按小时文件边界的固定永续合约订单簿录制，请使用 [`capture.binance-lighter-btc-sol-perp-books.toml`](../../../examples/capture.binance-lighter-btc-sol-perp-books.toml)。它录制 Binance BTC/SOL USD-M 和 Lighter SOL 永续合约的 `book_deltas` 以及成交 tick，并在每个 UTC 整点封存分段。Lighter 适配器会引导初始化其工具注册表，并在增量更新之前发布初始快照；不需要自定义快照请求。所选订单簿也由 Nautilus 维护，并在分段边界处做检查点，检查点会写入新的分段。
+对于使用相同按小时文件边界的固定永续合约订单簿录制，请使用 [`capture.binance-lighter-btc-sol-perp-books.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.binance-lighter-btc-sol-perp-books.toml)。它录制 Binance BTC/SOL USD-M 和 Lighter SOL 永续合约的 `book_deltas` 以及成交 tick，并在每个 UTC 整点封存分段。Lighter 适配器会引导初始化其工具注册表，并在增量更新之前发布初始快照；不需要自定义快照请求。所选订单簿也由 Nautilus 维护，并在分段边界处做检查点，检查点会写入新的分段。
 
 ## 订阅（频道级别）
 
@@ -62,7 +62,7 @@ depth = 50
 
 ### BTC/ETH 15 分钟滚动录制
 
-使用 [`capture.hyperliquid-hip4-15m.toml`](../../../examples/capture.hyperliquid-hip4-15m.toml) 录制 Outcome.xyz（`venue:out`）主网市场以及连续的 Binance BTC/ETH USD-M 永续合约 L2/成交。需要 `venue-hyperliquid,venue-binance`。该配置还会录制 Hyperliquid BTC/ETH 永续合约的标记价格和指数价格。滚动录制会订阅两个结果方向上显式选择的数据流，并将原生 BBO 报价存储在目录中的 `data/quotes/<instrument_id>/` 下。
+使用 [`capture.hyperliquid-hip4-15m.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.hyperliquid-hip4-15m.toml) 录制 Outcome.xyz（`venue:out`）主网市场以及连续的 Binance BTC/ETH USD-M 永续合约 L2/成交。需要 `venue-hyperliquid,venue-binance`。该配置还会录制 Hyperliquid BTC/ETH 永续合约的标记价格和指数价格。滚动录制会订阅两个结果方向上显式选择的数据流，并将原生 BBO 报价存储在目录中的 `data/quotes/<instrument_id>/` 下。
 
 ```bash
 ./scripts/cargo.sh run -p catalog-capture-cli -- run \
@@ -82,7 +82,7 @@ hip4_rolling = true
 
 添加带有 `hip4_rolling = true` 的 `[[capture.trades]]` 以录制成交。添加带有 `hip4_rolling = true` 和 `book_type = "L2_MBP"` 的 `[[capture.book_deltas]]` 以录制 L2。每个表启用其各自的订阅和写入器。至少需要一个滚动市场数据表。每个选中的 YES/NO 对都会录制工具定义。静态 `instrument_id` 条目可以与滚动选择器共存，但需位于不同的表条目中。现有配置必须添加这些显式表才能保留其所选数据流。独立的滚动配置包含全部三种。
 
-[`capture.hip4-binance-btc-eth.toml`](../../../examples/capture.hip4-binance-btc-eth.toml) 组合了 HIP-4 BTC/ETH 当前 YES/NO 的 BBO 和成交、Hyperliquid BTC/ETH 永续合约标记价格、Predict BTC/ETH 15m YES 深度和成交（包含两个工具定义），以及 Binance BTC/ETH Spot SBE L2 增量和成交。它需要 `venue-hyperliquid,venue-predict,venue-binance`。请通过[凭据](credentials.md)中描述的被忽略文件配置 Predict 和 Spot SBE 凭据。
+[`capture.hip4-binance-btc-eth.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.hip4-binance-btc-eth.toml) 组合了 HIP-4 BTC/ETH 当前 YES/NO 的 BBO 和成交、Hyperliquid BTC/ETH 永续合约标记价格、Predict BTC/ETH 15m YES 深度和成交（包含两个工具定义），以及 Binance BTC/ETH Spot SBE L2 增量和成交。它需要 `venue-hyperliquid,venue-predict,venue-binance`。请通过[凭据](credentials.md)中描述的被忽略文件配置 Predict 和 Spot SBE 凭据。
 
 `[capture.hip4_rolling]` 会为当前 UTC 刻钟选择 BTC/ETH `template:binaryPrice` 结果。它要求 USDC、对应标的资产的 USDC 永续合约标记价格、60 秒结算 TWAP，以及预期的 YES/NO 方向标签。已到期、未来、其他提供方以及含义不明确的市场不能替代当前市场。15 分钟的时间表是针对该提供方的显式录制策略；`seconds:60` 是结算 TWAP 的长度，而不是市场的持续时间。行权价仍是交易场所的 `threshold`，不假设其等同于 Predict 的开盘参考价。
 

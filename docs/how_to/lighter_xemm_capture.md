@@ -1,6 +1,6 @@
 # Lighter XEMM Capture
 
-Use [`capture.lighter-xemm-openai-anthropic.toml`](../../examples/capture.lighter-xemm-openai-anthropic.toml)
+Use [`capture.lighter-xemm-openai-anthropic.toml`](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.lighter-xemm-openai-anthropic.toml)
 to record the same perpetual symbols from the Lighter and Robinhood Chain
 deployments for cross-venue market making.
 

@@ -159,9 +159,9 @@ across such a change can be claimed.
 
 ## Source map
 
-- [CLI discovery](../../crates/catalog-capture-cli/src/matched_sports.rs) and its selection module.
-- [Predict sports HTTP](../../crates/nautilus-predict/src/http/sports.rs).
-- [Core identities/configuration](../../crates/catalog-capture-core/src/paired_markets.rs).
-- [Runtime inbox/state](../../crates/catalog-capture-runtime-adapter/src/matched_sports.rs).
-- [Actor handover](../../crates/catalog-capture-runtime-adapter/src/actor/matched_sports.rs).
-- [Subscription lifecycle](../../crates/catalog-capture-runtime-adapter/src/actor/lifecycle.rs).
+- [CLI discovery](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-cli/src/matched_sports.rs) and its selection module.
+- [Predict sports HTTP](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/src/http/sports.rs).
+- [Core identities/configuration](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-core/src/paired_markets.rs).
+- [Runtime inbox/state](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/matched_sports.rs).
+- [Actor handover](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/actor/matched_sports.rs).
+- [Subscription lifecycle](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/actor/lifecycle.rs).

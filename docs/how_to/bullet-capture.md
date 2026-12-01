@@ -1,6 +1,6 @@
 # Record and replay Bullet public data
 
-The [BTC profile](../../examples/capture.bullet-btc-perp.toml) records metadata,
+The [BTC profile](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bullet-btc-perp.toml) records metadata,
 explicit top-20 L2, aggregate trades, mark/index prices, settled hourly gross
 funding and five-second funding estimates. It needs no credentials. The
 [protocol contract](../bullet-public-capture-design.md) defines sequence,
@@ -16,7 +16,7 @@ precision, timestamps, rate basis and recovery behavior.
 
 The profile runs until stopped. For a finite run, copy the TOML, set
 `runtime.capture_seconds`, and use a fresh absolute `output.catalog_uri`.
-The [funding-only profile](../../examples/capture.bullet-btc-funding.toml) records
+The [funding-only profile](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.bullet-btc-funding.toml) records
 metadata, settled rates and estimates without market subscriptions.
 
 ## Read through one Native BacktestEngine
@@ -124,5 +124,5 @@ python -m unittest discover -s tests -p test_bullet_soak_evidence.py
 ```
 
 Fixtures and source provenance are in the adapter's
-[test-data guide](../../crates/nautilus-bullet/test_data/README.md). Operational
+[test-data guide](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-bullet/test_data/README.md). Operational
 catalogs, logs and measurements belong in ignored `data/`, not versioned reports.

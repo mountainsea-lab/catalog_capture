@@ -1,0 +1,101 @@
+site_name: Catalog Capture Documentation
+site_url: https://mountainsea-lab.github.io/catalog_capture/en/
+repo_url: https://github.com/mountainsea-lab/catalog_capture
+repo_name: mountainsea-lab/catalog_capture
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+site_dir: site/en
+strict: true
+use_directory_urls: true
+
+exclude_docs: |
+  中文文档/
+  文档在线访问方案.txt
+  中英文文档在线部署执行方案.md
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra:
+  alternate:
+    - name: English
+      link: /catalog_capture/en/
+      lang: en
+    - name: 简体中文
+      link: /catalog_capture/zh-CN/
+      lang: zh
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting_started/installation.md
+      - Quickstart: getting_started/quickstart.md
+  - How-to:
+      - Build size: how_to/build_size.md
+      - Bullet capture: how_to/bullet-capture.md
+      - Cloud capture: how_to/cloud_capture.md
+      - Credentials: how_to/credentials.md
+      - HIP-4 capture: how_to/hip4_capture.md
+      - Lighter binary capture: how_to/lighter-binary-capture.md
+      - Lighter XEMM capture: how_to/lighter_xemm_capture.md
+      - Matched sports capture: how_to/matched-sports-capture.md
+      - Memory profiling: how_to/memory_profiling.md
+      - Predict market data: how_to/predict-market-data.md
+      - Predict private API tests: how_to/predict-private-api-tests.md
+      - Rust backtest from catalog: how_to/rust_backtest_from_catalog.md
+      - Smoke and soak: how_to/smoke_and_soak.md
+      - Unattended capture: how_to/unattended_capture.md
+  - Concepts:
+      - Architecture: concepts/architecture.md
+      - Catalog layout: concepts/catalog_layout.md
+      - Custom data: concepts/custom_data.md
+      - Flush and rotation: concepts/flush_and_rotation.md
+      - Matched sports discovery: concepts/matched-sports-discovery.md
+      - Segment lifecycle: concepts/segment_lifecycle.md
+  - Design records:
+      - Bullet public capture: bullet-public-capture-design.md
+      - Extended public capture: extended-public-capture-design.md
+      - Predict execution adapter: predict-execution-adapter-design.md
+  - Developer guide:
+      - Environment setup: developer_guide/environment_setup.md
+      - Pre-commit: developer_guide/pre_commit.md
+      - Realtime adapters: developer_guide/realtime-adapters.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Predict execution internals: reference/predict-execution-internals.md
+      - Predict validation: reference/predict-validation.md
+      - Quantity and commission: reference/quantity-commission.md

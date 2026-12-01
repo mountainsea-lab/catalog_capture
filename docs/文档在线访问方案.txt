@@ -1,0 +1,140 @@
+中文文档翻译完成后，不需要专门部署到静态资源服务器才能阅读。 关键取决于你希望通过什么方式发布和维护。
+
+对于 catalog_capture，我更推荐采用 GitHub + Markdown + GitHub Pages 的方式。
+一、三种发布方式
+
+
+
+
+
+
+
+
+
+
+方案一：直接放在 GitHub 仓库
+
+将中文文档放在 docs/zh-CN/，用户可以直接在线浏览 Markdown，也可以下载。
+最简单
+
+
+
+
+
+
+
+
+
+
+
+
+
+方案二：GitHub Pages + MkDocs
+
+将 Markdown 自动构建为网站，支持目录导航、全文搜索、代码高亮、移动端阅读。
+最推荐
+
+
+
+
+
+
+
+
+
+
+
+
+
+方案三：自行部署静态网站
+
+构建为 HTML 后部署到 Nginx、COS、对象存储或 CDN。
+
+适合以后需要自定义域名、独立品牌和访问控制的情况。
+
+
+
+二、推荐的项目目录
+建议中英文文档分开维护，避免影响原有英文文档。
+catalog_capture/
+├── README.md
+├── README.zh-CN.md
+├── docs/
+│   ├── en/
+│   │   ├── index.md
+│   │   ├── installation.md
+│   │   └── quickstart.md
+│   │
+│   └── zh-CN/
+│       ├── index.md
+│       ├── installation.md
+│       ├── quickstart.md
+│       ├── configuration.md
+│       ├── architecture.md
+│       ├── catalog-layout.md
+│       ├── deployment.md
+│       ├── cli-reference.md
+│       └── development.md
+│
+└── mkdocs.yml
+
+
+三、最终阅读效果
+使用 MkDocs Material 可以构建类似下面的文档网站：
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+
+
+例如：
+https://graceyangfan.github.io/catalog_capture/
+
+
+这是预期的网站地址示例，并不代表已经发布。
+
+网站可以提供：
+- 中英文切换
+- 左侧多级文档导航
+- 全文搜索
+- Rust / TOML / Bash 代码高亮
+- 代码复制
+- 手机和电脑自适应
+- GitHub 源码跳转
+四、建议的实施流程
+1. 先完成 docs/zh-CN/ 中文 Markdown 文档。
+2. 引入 MkDocs Material，配置中英文导航。
+3. 配置 GitHub Actions。
+4. 每次推送文档后自动构建并发布到 GitHub Pages。
+5. 在 README 中添加中文文档入口。
+我的建议： 暂时不要单独购买服务器或搭建 Nginx。GitHub Pages 已经足以满足开源项目的文档发布需求，后续需要独立域名时再迁移到自己的静态资源服务。
+
+这样，源码、英文文档、中文文档和文档网站都可以在同一个 Git 仓库中维护。

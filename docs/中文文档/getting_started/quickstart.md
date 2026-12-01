@@ -40,7 +40,7 @@ CAPTURE_SECONDS=120 ./scripts/run-mainnet-capture.sh
 | 仅 HL universe | `examples/capture.hyperliquid-hip4-btc-daily.toml` |
 | Deribit BookSummary | `examples/capture.deribit-btc-book-summary.toml` |
 
-参见 [examples/README.md](../../../examples/README.md)。标准四交易场所构建之外的配置文件需要其文档说明的 Cargo feature 集合；示例索引在每个配置旁列出了确切的 feature。
+参见 [examples/README.md](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/README.md)。标准四交易场所构建之外的配置文件需要其文档说明的 Cargo feature 集合；示例索引在每个配置旁列出了确切的 feature。
 
 ## 后续
 

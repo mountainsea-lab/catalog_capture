@@ -18,7 +18,7 @@ Nautilus revision is pinned in the repository's CI workflow.
 ./target/debug/catalog-capture-cli run --config examples/capture.lighter-updown-15m.toml
 ```
 
-The [automatic recording profile](../../examples/capture.lighter-updown-15m.toml)
+The [automatic recording profile](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/capture.lighter-updown-15m.toml)
 records BTC and ETH without instrument IDs. It runs until Ctrl+C or SIGTERM and
 uses segment mode. Select series with `tag` only:
 
@@ -159,7 +159,7 @@ forced-disconnect recovery. Keep raw operational recordings outside versioned do
 ## Fixed-market diagnostics
 
 Explicit instrument selectors remain supported for targeted diagnostics. The
-[static-selector test fixture](../../crates/catalog-capture-cli/test_data/lighter_binary_fixed.toml)
+[static-selector test fixture](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-cli/test_data/lighter_binary_fixed.toml)
 contains historical IDs solely for configuration regression tests; it is not an
 operator recording profile. A diagnostic run requires replacing every ID with a
 currently observing market from `/api/v1/events` whose exact start-price

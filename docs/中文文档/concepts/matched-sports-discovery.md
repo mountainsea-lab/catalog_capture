@@ -84,9 +84,9 @@ Predict YES 和每个 PM outcome 订单簿分别通过价差及每侧自身最�
 
 ## 源码索引
 
-- [CLI 发现](../../../crates/catalog-capture-cli/src/matched_sports.rs)及其选择模块。
-- [Predict 体育 HTTP](../../../crates/nautilus-predict/src/http/sports.rs)。
-- [核心身份/配置](../../../crates/catalog-capture-core/src/paired_markets.rs)。
-- [运行时 inbox/state](../../../crates/catalog-capture-runtime-adapter/src/matched_sports.rs)。
-- [Actor 交接](../../../crates/catalog-capture-runtime-adapter/src/actor/matched_sports.rs)。
-- [订阅生命周期](../../../crates/catalog-capture-runtime-adapter/src/actor/lifecycle.rs)。
+- [CLI 发现](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-cli/src/matched_sports.rs)及其选择模块。
+- [Predict 体育 HTTP](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/src/http/sports.rs)。
+- [核心身份/配置](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-core/src/paired_markets.rs)。
+- [运行时 inbox/state](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/matched_sports.rs)。
+- [Actor 交接](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/actor/matched_sports.rs)。
+- [订阅生命周期](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-runtime-adapter/src/actor/lifecycle.rs)。

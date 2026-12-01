@@ -1,6 +1,6 @@
 # Predict 验证
 
-行为由[执行契约](../predict-execution-adapter-design.md)和[市场数据指南](../how_to/predict-market-data.md)定义。可运行命令和重点回归组见[测试指南](../../../crates/nautilus-predict/tests/README.md)。
+行为由[执行契约](../predict-execution-adapter-design.md)和[市场数据指南](../how_to/predict-market-data.md)定义。可运行命令和重点回归组见[测试指南](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)。
 
 ## 依赖项契约
 
@@ -25,7 +25,7 @@
 
 ## 证据完整性
 
-经过净化的回归输入由 [evidence_manifest.json](../../../crates/nautilus-predict/tests/fixtures/evidence_manifest.json) 编制索引。保持原始主要夹具不可变。合成调度以及在本地重新绑定的身份/时间属于派生重放，即使其经济数据来自真实成交。历史采集仅适用于其记录的修订版本，不能验证更新的二进制文件。本地操作采集应放在被忽略的 `data/` 中，可以删除而不影响受版本控制的回归夹具。
+经过净化的回归输入由 [evidence_manifest.json](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/fixtures/evidence_manifest.json) 编制索引。保持原始主要夹具不可变。合成调度以及在本地重新绑定的身份/时间属于派生重放，即使其经济数据来自真实成交。历史采集仅适用于其记录的修订版本，不能验证更新的二进制文件。本地操作采集应放在被忽略的 `data/` 中，可以删除而不影响受版本控制的回归夹具。
 
 ## 测量要求
 

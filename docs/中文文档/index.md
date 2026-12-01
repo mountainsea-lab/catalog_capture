@@ -10,7 +10,7 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 |-----|------|
 | [安装](getting_started/installation.md) | 同级 `nautilus_trader_quantity_commission`、工具链与构建 |
 | [快速开始](getting_started/quickstart.md) | 配置验证与首次运行 |
-| [配置示例](../../examples/README.md) | TOML 配置方案 |
+| [配置示例](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/README.md) | TOML 配置方案 |
 
 ## 操作指南（运维）
 
@@ -63,11 +63,11 @@ Catalog Capture 将市场数据写入 **NautilusTrader Rust `ParquetDataCatalog`
 ## 参考
 
 - [CLI 参考](reference/cli.md)
-- [Predict 适配器测试](../../crates/nautilus-predict/tests/README.md)
+- [Predict 适配器测试](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/nautilus-predict/tests/README.md)
 - [库存单位佣金](reference/quantity-commission.md)
 - [Predict 执行内部机制](reference/predict-execution-internals.md)
 - [Predict 适配器验证](reference/predict-validation.md)
-- 核心 API：[crates/catalog-capture-core/README.md](../../crates/catalog-capture-core/README.md)
+- 核心 API：[crates/catalog-capture-core/README.md](https://github.com/mountainsea-lab/catalog_capture/blob/main/crates/catalog-capture-core/README.md)
 
 ## 脚本
 

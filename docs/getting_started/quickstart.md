@@ -41,7 +41,7 @@ Data under `./data/` (gitignored). Layout:
 | HL universe only | `examples/capture.hyperliquid-hip4-btc-daily.toml` |
 | Deribit BookSummary | `examples/capture.deribit-btc-book-summary.toml` |
 
-See [examples/README.md](../../examples/README.md).
+See [examples/README.md](https://github.com/mountainsea-lab/catalog_capture/blob/main/examples/README.md).
 Profiles outside the standard four-venue build require their documented Cargo
 feature set; the examples index lists the exact features beside each profile.
 
