@@ -1,0 +1,27 @@
+[runtime]
+capture_seconds = 0
+timeout_disconnection_secs = 15
+delay_post_stop_secs = 2
+node_name = "CATALOG-CAPTURE-DOCKER-BINANCE-BARS"
+
+[output]
+catalog_uri = "file:///data/catalog"
+compression = "snappy"
+layout_compatibility = "rust_canonical_only"
+flush_rows = 2000
+flush_interval_ms = 1000
+max_buffer_bytes = 33554432
+queue_capacity = 10000
+overflow_policy = "drop_oldest"
+
+[[venues]]
+id = "binance_futures_main"
+kind = "binance_futures"
+environment = "live"
+product_type = "usd_m"
+
+[[capture.instruments]]
+instrument_id = "ETHUSDT-PERP.BINANCE"
+
+[[capture.bars]]
+bar_type = "ETHUSDT-PERP.BINANCE-1-MINUTE-LAST-EXTERNAL"

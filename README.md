@@ -154,3 +154,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [ROADMAP.md]
 ## License
 
 [LGPL-3.0-or-later](LICENSE). Links against Nautilus Trader (LGPL). [NOTICE](NOTICE).
+
+./scripts/cargo.sh run --release -p catalog-capture-cli -- \
+   run --config examples/capture.binance-perp-bars.toml

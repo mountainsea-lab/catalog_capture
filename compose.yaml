@@ -1,0 +1,29 @@
+services:
+  capture:
+    image: catalog-capture:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CAPTURE_FEATURES: ${CAPTURE_FEATURES:-venue-binance,venue-deribit,venue-hyperliquid,venue-lighter}
+    command: ["run", "--config", "/config/capture.toml"]
+    init: true
+    restart: on-failure
+    stop_signal: SIGTERM
+    stop_grace_period: 2m
+    volumes:
+      - type: bind
+        source: ${CAPTURE_CONFIG:-./examples/docker/capture.toml.example}
+        target: /config/capture.toml
+        read_only: true
+      - type: bind
+        source: ${CAPTURE_DATA_DIR:-./data/docker-capture}
+        target: /data
+    env_file:
+      - path: ${CAPTURE_ENV_FILE:-./.env.docker}
+        required: false
+    # Keep credentials in operator-managed files and only add mounts/env needed
+    # for the selected venue (for example PREDICT_CREDENTIALS_FILE).
+    # For metrics, enable it in the TOML and add a loopback-only mapping:
+    #   ports: ["127.0.0.1:9898:9898"]
+    # The application must bind 0.0.0.0 inside the container for Docker forwarding.
